@@ -1,5 +1,11 @@
 # Used by Apache and LiteSpeed hosts (most cPanel hosting). Other servers ignore this file.
 
+# Keep old project links working after the archive moved.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^work/?$ /projects/ [R=301,L]
+</IfModule>
+
 # Show the site's own 404 page for missing URLs.
 ErrorDocument 404 /404.html
 

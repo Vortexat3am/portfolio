@@ -24,6 +24,15 @@ const nextConfig = {
             },
           ];
         },
+        async redirects() {
+          return [
+            {
+              source: "/work",
+              destination: "/projects",
+              permanent: true,
+            },
+          ];
+        },
       }),
 };
 

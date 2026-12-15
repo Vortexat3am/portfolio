@@ -97,7 +97,7 @@ export default function Hero() {
         </p>
         <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
           <Link
-            href="/work"
+            href="/projects"
             className="rounded bg-paper px-8 py-4 text-center font-sans text-sm font-bold uppercase tracking-[0.14em] text-ink transition-transform hover:scale-105 2xl:px-10 2xl:py-5 2xl:text-base"
           >
             See Projects

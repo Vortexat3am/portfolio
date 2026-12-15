@@ -1,5 +1,6 @@
 export type Project = {
   id: string;
+  slug: string;
   index: string;
   title: string;
   category: string;
@@ -13,6 +14,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "kage",
+    slug: "kage",
     index: "01",
     title: "Kage",
     category: "Concept Website",
@@ -24,6 +26,7 @@ export const projects: Project[] = [
   },
   {
     id: "gandhi",
+    slug: "mahatma-gandhi",
     index: "02",
     title: "Mahatma Gandhi",
     category: "Educational Website",
@@ -35,6 +38,7 @@ export const projects: Project[] = [
   },
   {
     id: "eye-heart",
+    slug: "love-at-first-sight",
     index: "03",
     title: "Love At First Sight",
     category: "Digital Illustration",
@@ -44,6 +48,7 @@ export const projects: Project[] = [
   },
   {
     id: "falling-into-eye",
+    slug: "losing-focus",
     index: "04",
     title: "Losing Focus",
     category: "Digital Illustration",
@@ -53,6 +58,7 @@ export const projects: Project[] = [
   },
   {
     id: "veil",
+    slug: "veil",
     index: "05",
     title: "Veil",
     category: "Brand Identity / App",

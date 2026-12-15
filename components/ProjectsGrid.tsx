@@ -1,25 +1,24 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects } from "@/lib/projects";
-import ProjectLightbox from "@/components/ProjectLightbox";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-export default function WorkGrid() {
+export default function ProjectsGrid() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   useEffect(() => {
     if (!sectionRef.current) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".work-reveal",
+        ".project-reveal",
         { opacity: 0, y: 28 },
         {
           opacity: 1,
@@ -34,13 +33,6 @@ export default function WorkGrid() {
     return () => ctx.revert();
   }, []);
 
-  function handleNavigate(direction: 1 | -1) {
-    setOpenIndex((current) => {
-      if (current === null) return current;
-      return (current + direction + projects.length) % projects.length;
-    });
-  }
-
   return (
     <section
       ref={sectionRef}
@@ -48,29 +40,22 @@ export default function WorkGrid() {
     >
       <div className="mx-auto max-w-6xl 2xl:max-w-[1400px]">
         <p className="work-reveal mb-4 font-sans text-base font-bold uppercase tracking-[0.3em] text-paper/60 sm:text-lg">
-          Full Archive
+          Project Archive
         </p>
-        <h1 className="work-reveal font-display text-[13vw] uppercase leading-[0.85] sm:text-[9vw] lg:text-[5.5vw]">
-          All Work
+        <h1 className="project-reveal font-display text-[13vw] uppercase leading-[0.85] sm:text-[9vw] lg:text-[5.5vw]">
+          Projects
         </h1>
-        <p className="work-reveal mt-6 max-w-xl font-serif text-lg text-paper/60">
-          Every project so far, laid out in full — two live websites, digital illustrations, and brand identity work.
+        <p className="project-reveal mt-6 max-w-xl font-serif text-lg text-paper/60">
+          A closer look at selected websites, digital illustrations, and identity work.
         </p>
 
         <div className="mt-16 grid gap-6 sm:grid-cols-2 md:mt-20">
-          {projects.map((project, i) => (
-            <div
+          {projects.map((project) => (
+            <Link
               key={project.id}
-              role="button"
-              tabIndex={0}
-              onClick={() => setOpenIndex(i)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setOpenIndex(i);
-                }
-              }}
-              className="work-reveal group relative block aspect-[4/5] cursor-pointer overflow-hidden rounded-2xl border border-paper/15 bg-[#161616] outline-none focus-visible:outline-paper sm:aspect-[3/4] lg:aspect-[4/3]"
+              href={`/projects/${project.slug}/`}
+              aria-label={`View ${project.title} project`}
+              className="project-reveal group relative block aspect-[4/5] cursor-pointer overflow-hidden rounded-2xl border border-paper/15 bg-[#161616] outline-none focus-visible:outline-paper sm:aspect-[3/4] lg:aspect-[4/3]"
             >
               <Image
                 src={project.image}
@@ -100,17 +85,13 @@ export default function WorkGrid() {
                   {project.blurb}
                 </p>
               </div>
-            </div>
+              <span className="absolute right-6 top-6 rounded-full border border-paper/70 px-3 py-1 font-sans text-[10px] uppercase tracking-[0.16em] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 lg:right-8 lg:top-8">
+                View project
+              </span>
+            </Link>
           ))}
         </div>
       </div>
-
-      <ProjectLightbox
-        projects={projects}
-        openIndex={openIndex}
-        onClose={() => setOpenIndex(null)}
-        onNavigate={handleNavigate}
-      />
     </section>
   );
 }

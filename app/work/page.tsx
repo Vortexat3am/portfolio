@@ -1,34 +1,31 @@
 import type { Metadata } from "next";
-import WorkGrid from "@/components/WorkGrid";
-import Footer from "@/components/Footer";
+import Link from "next/link";
 
-const TITLE = "Work — Romeo Culp";
-const DESCRIPTION =
-  "The full archive of Romeo Culp's work — live websites, digital illustrations, and brand identity projects.";
+const TITLE = "Projects — Romeo Culp";
+const DESCRIPTION = "The projects page has moved. Browse all projects by Romeo Culp.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: {
-    canonical: "/work/",
+    canonical: "/projects/",
   },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
+  robots: { index: false, follow: true },
 };
 
-export default function WorkPage() {
+export default function LegacyWorkPage() {
   return (
-    <main>
-      <WorkGrid />
-      <Footer />
+    <main className="flex min-h-screen items-center justify-center bg-ink px-5 text-center text-paper">
+      <div>
+        <h1 className="font-display text-5xl uppercase sm:text-7xl">Projects moved</h1>
+        <p className="mt-4 font-serif text-paper/60">The project archive now has a new home.</p>
+        <Link
+          href="/projects/"
+          className="mt-8 inline-flex rounded bg-paper px-6 py-3 font-sans text-xs font-bold uppercase tracking-[0.18em] text-ink transition-transform hover:scale-105"
+        >
+          Browse projects
+        </Link>
+      </div>
     </main>
   );
 }

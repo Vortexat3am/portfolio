@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 
 const links = [
-  { label: "Work", href: "/work" },
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -14,11 +15,14 @@ const links = [
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
+  const leftPanelRef = useRef<HTMLDivElement>(null);
+  const rightPanelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const hasOpenedRef = useRef(false);
 
   useEffect(() => {
     if (!open) return;
+
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setOpen(false);
@@ -27,7 +31,7 @@ export default function Nav() {
       }
       if (e.key === "Tab") {
         const items = [
-          ...Array.from(headerRef.current?.querySelectorAll<HTMLElement>("a, button") ?? []),
+          ...(toggleRef.current ? [toggleRef.current] : []),
           ...Array.from(panelRef.current?.querySelectorAll<HTMLElement>("a") ?? []),
         ];
         if (items.length === 0) return;
@@ -43,40 +47,104 @@ export default function Nav() {
         }
       }
     }
+
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   useEffect(() => {
-    if (!panelRef.current) return;
+    const panel = panelRef.current;
+    const leftPanel = leftPanelRef.current;
+    const rightPanel = rightPanelRef.current;
+    if (!panel || !leftPanel || !rightPanel) return;
+
+    let animation: gsap.core.Timeline;
+    const previousOverflow = document.body.style.overflow;
+    const linksInPanel = panel.querySelectorAll(".menu-link-content");
+    const emailInPanel = panel.querySelectorAll(".menu-email");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (open) {
+      hasOpenedRef.current = true;
       document.body.style.overflow = "hidden";
-      gsap.set(panelRef.current, { display: "flex" });
-      gsap.fromTo(
-        panelRef.current,
-        { yPercent: -100 },
-        { yPercent: 0, duration: 0.6, ease: "power4.inOut" }
-      );
-      gsap.fromTo(
-        panelRef.current.querySelectorAll(".menu-link"),
-        { yPercent: 100, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.6, stagger: 0.06, delay: 0.2, ease: "power3.out" }
-      );
+      gsap.set(panel, { display: "flex", pointerEvents: "auto" });
+      animation = gsap.timeline();
+
+      if (reducedMotion) {
+        gsap.set([leftPanel, rightPanel], { xPercent: 0, scale: 1 });
+        gsap.set(linksInPanel, { yPercent: 0, opacity: 1 });
+        gsap.set(emailInPanel, { y: 0, opacity: 1 });
+      } else {
+        animation
+          .fromTo(
+            leftPanel,
+            { xPercent: -100, scale: 1.04 },
+            { xPercent: 0, scale: 1, duration: 0.85, ease: "power3.inOut" },
+            0
+          )
+          .fromTo(
+            rightPanel,
+            { xPercent: 100, scale: 1.04 },
+            { xPercent: 0, scale: 1, duration: 0.85, ease: "power3.inOut" },
+            0
+          )
+          .fromTo(
+            linksInPanel,
+            { yPercent: 110, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.75,
+              stagger: 0.1,
+              ease: "power3.out",
+            },
+            0.35
+          )
+          .fromTo(
+            emailInPanel,
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" },
+            0.7
+          );
+      }
+
+      panel.querySelector<HTMLElement>("a")?.focus();
     } else {
-      document.body.style.overflow = "";
-      gsap.to(panelRef.current, {
-        yPercent: -100,
-        duration: 0.5,
-        ease: "power3.inOut",
-        onComplete: () => gsap.set(panelRef.current, { display: "none" }),
+      gsap.set(panel, { pointerEvents: "none" });
+      if (!hasOpenedRef.current) return;
+
+      animation = gsap.timeline({
+        onComplete: () => gsap.set(panel, { display: "none" }),
       });
+
+      if (reducedMotion) {
+        gsap.set(leftPanel, { xPercent: -100, scale: 1.04 });
+        gsap.set(rightPanel, { xPercent: 100, scale: 1.04 });
+        gsap.set(linksInPanel, { yPercent: 110, opacity: 0 });
+        gsap.set(emailInPanel, { y: 12, opacity: 0 });
+        gsap.set(panel, { display: "none" });
+      } else {
+        animation
+          .to(
+            linksInPanel,
+            { yPercent: 110, opacity: 0, duration: 0.3, stagger: 0.03, ease: "power2.in" },
+            0
+          )
+          .to(emailInPanel, { y: 12, opacity: 0, duration: 0.2, ease: "power2.in" }, 0)
+          .to(leftPanel, { xPercent: -100, duration: 0.65, ease: "power3.inOut" }, 0)
+          .to(rightPanel, { xPercent: 100, duration: 0.65, ease: "power3.inOut" }, 0);
+      }
     }
+
+    return () => {
+      animation.kill();
+      if (open) document.body.style.overflow = previousOverflow;
+    };
   }, [open]);
 
   return (
     <>
       <header
-        ref={headerRef}
         className="fixed top-0 left-0 right-0 z-50 flex items-start justify-between p-4 md:p-6 pointer-events-none"
       >
         <Link
@@ -100,10 +168,11 @@ export default function Nav() {
           type="button"
           aria-expanded={open}
           aria-controls="site-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
-          className="pointer-events-auto flex items-center gap-2 rounded border border-paper/25 bg-ink/60 backdrop-blur px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-paper transition-colors hover:border-paper/60"
+          className="pointer-events-auto flex items-center gap-2 rounded border border-paper/25 bg-ink/60 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-paper backdrop-blur transition-colors hover:border-paper/60"
         >
-          {open ? "Close" : "Menu"}
+          <span>{open ? "Close" : "Menu"}</span>
           <span className="relative flex h-3 w-4 flex-col justify-between">
             <span
               className={`h-[1.5px] w-full bg-paper transition-transform duration-300 ${
@@ -127,22 +196,43 @@ export default function Nav() {
       <div
         ref={panelRef}
         id="site-menu"
-        className="fixed inset-0 z-40 hidden flex-col items-center justify-center gap-6 bg-ink text-paper"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Primary navigation"
+        aria-hidden={!open}
+        className="fixed inset-0 z-40 hidden flex-col items-center justify-center gap-8 overflow-hidden text-ink"
         style={{ display: "none" }}
       >
-        <nav aria-label="Primary" className="flex flex-col items-center gap-6">
+        <div aria-hidden="true" className="absolute inset-0">
+          <div className="absolute inset-y-0 left-0 w-1/2 overflow-hidden">
+            <div ref={leftPanelRef} className="absolute inset-0 bg-paper" />
+          </div>
+          <div className="absolute inset-y-0 right-0 w-1/2 overflow-hidden">
+            <div ref={rightPanelRef} className="absolute inset-0 bg-paper" />
+          </div>
+        </div>
+
+        <nav
+          aria-label="Primary"
+          className="relative z-10 flex flex-col items-center gap-4 px-5 sm:flex-row sm:gap-8 md:gap-12"
+        >
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              onClick={() => setOpen(false)}
-              className="menu-link font-display text-5xl sm:text-6xl uppercase tracking-tight hover:italic hover:text-bone transition-colors"
+              onClick={() => {
+                setOpen(false);
+                toggleRef.current?.focus();
+              }}
+              className="menu-link group relative font-display text-5xl uppercase tracking-tight transition-transform duration-300 ease-out hover:-translate-y-1 hover:italic focus-visible:-translate-y-1 sm:text-6xl md:text-7xl"
             >
-              {link.label}
+              <span className="menu-link-content relative inline-block after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100">
+                {link.label}
+              </span>
             </Link>
           ))}
         </nav>
-        <span className="mt-8 font-serif text-paper/60">romeoculp@icloud.com</span>
+        <span className="menu-email relative z-10 font-serif text-ink/60">romeoculp@icloud.com</span>
       </div>
     </>
   );
