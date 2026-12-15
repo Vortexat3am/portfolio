@@ -9,20 +9,22 @@ export default function PageTransition() {
   const pathname = usePathname();
   const overlayRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
-  const mounted = useRef(false);
+  const initialPathname = useRef(pathname);
 
   useLayoutEffect(() => {
     const overlay = overlayRef.current;
     const logo = logoRef.current;
     if (!overlay || !logo) return;
 
-    if (mounted.current) {
-      // Route change: snap the overlay back to fully covering before the
-      // browser paints the already-swapped new page, so the transition
-      // never flashes the raw, uncovered content.
-      gsap.set(overlay, { autoAlpha: 1 });
+    if (
+      pathname === initialPathname.current ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      gsap.set(overlay, { autoAlpha: 0 });
+      return;
     }
-    mounted.current = true;
+
+    gsap.set(overlay, { autoAlpha: 1 });
     gsap.set(logo, { opacity: 0, scale: 0.85 });
 
     const tl = gsap.timeline({ delay: 0.1 });
@@ -38,11 +40,11 @@ export default function PageTransition() {
   return (
     <div
       ref={overlayRef}
-      className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center bg-ink"
+      className="pointer-events-none invisible fixed inset-0 z-[100] flex items-center justify-center bg-ink"
       aria-hidden="true"
     >
       <div ref={logoRef} className="w-28 sm:w-36">
-        <Image src="/images/RCLOGO.png" alt="Romeo Culp logo" width={110} height={110} className="h-auto w-full" priority />
+        <Image src="/images/RCLOGO.webp" alt="Romeo Culp logo" width={110} height={110} className="h-auto w-full" />
       </div>
     </div>
   );

@@ -154,7 +154,7 @@ export default function Nav() {
           className="pointer-events-auto"
         >
           <Image
-            src="/images/RCLOGO.png"
+            src="/images/RCLOGO.webp"
             alt="Romeo Culp emblem"
             width={110}
             height={110}

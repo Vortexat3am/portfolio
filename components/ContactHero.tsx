@@ -30,8 +30,8 @@ export default function ContactHero() {
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute inset-y-8 right-0 w-full opacity-[0.2] mix-blend-screen md:inset-y-12 md:w-[60%] md:opacity-[0.5] lg:opacity-[0.8] [mask-image:radial-gradient(ellipse_60%_70%_at_72%_50%,black_40%,transparent_100%)]">
           <Image
-            src="/images/projects/EyeHeartGFX.png"
-            alt="Halftone illustration of an eye with a heart for a pupil, decorative background accent"
+            src="/images/projects/EyeHeartGFX.webp"
+            alt=""
             fill
             sizes="(max-width: 768px) 100vw, 60vw"
             className="object-contain object-right [filter:contrast(1.5)_hue-rotate(180deg)_invert(1)_saturate(4)_brightness(0.85)]"

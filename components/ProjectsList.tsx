@@ -11,7 +11,6 @@ export default function ProjectsList() {
   const listRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string | null>(null);
-  const [warmThumbs, setWarmThumbs] = useState(false);
   const pos = useRef({ x: 0, y: 0 });
 
   function moveHandlers() {
@@ -54,19 +53,6 @@ export default function ProjectsList() {
     }
     window.addEventListener("scroll", hideOnScroll, { passive: true });
     return () => window.removeEventListener("scroll", hideOnScroll);
-  }, []);
-
-  useEffect(() => {
-    const w = window as typeof window & {
-      requestIdleCallback?: (cb: () => void) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    if (w.requestIdleCallback) {
-      const id = w.requestIdleCallback(() => setWarmThumbs(true));
-      return () => w.cancelIdleCallback?.(id);
-    }
-    const id = window.setTimeout(() => setWarmThumbs(true), 1500);
-    return () => window.clearTimeout(id);
   }, []);
 
   const activeProject = projects.find((project) => project.id === active) ?? null;
@@ -142,22 +128,6 @@ export default function ProjectsList() {
           ))}
         </div>
       </div>
-
-      {warmThumbs && (
-        <div className="sr-only" aria-hidden="true">
-          {projects.map((project) => (
-            <Image
-              key={project.id}
-              src={project.image}
-              alt={project.title}
-              width={520}
-              height={640}
-              sizes="260px"
-              loading="eager"
-            />
-          ))}
-        </div>
-      )}
 
       {activeProject && (
         <div

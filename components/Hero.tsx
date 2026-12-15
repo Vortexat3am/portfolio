@@ -54,8 +54,8 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
         <div className="absolute left-1/2 top-[54%] h-[85%] w-[135%] -translate-x-1/2 -translate-y-1/2 opacity-[0.3] mix-blend-screen [mask-image:radial-gradient(ellipse_50%_50%_at_center,black_0%,transparent_100%)] md:h-[92%] md:w-[75%] md:opacity-[0.34]">
           <Image
-            src="/images/projects/FallingintoEyeGFX.png"
-            alt="Grainy monochrome illustration of an eye, decorative background accent"
+            src="/images/projects/FallingintoEyeGFX.webp"
+            alt=""
             fill
             sizes="(max-width: 768px) 135vw, 75vw"
             className="object-cover grayscale blur-[1px]"

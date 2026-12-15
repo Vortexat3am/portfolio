@@ -61,8 +61,10 @@ async function atmosphericImage(publicPath: string, dim: number) {
 export default async function Image() {
   const [antonFont, logo, atmosphere] = await Promise.all([
     loadGoogleFont("Anton", 400).catch(() => null),
-    readFile(join(process.cwd(), "public/images/RCLOGO.png")).then((b) => toDataUri(b)),
-    atmosphericImage("images/projects/FallingintoEyeGFX.png", 900),
+    readFile(join(process.cwd(), "public/images/RCLOGO.webp"))
+      .then((buffer) => sharp(buffer).png().toBuffer())
+      .then(toDataUri),
+    atmosphericImage("images/projects/FallingintoEyeGFX.webp", 900),
   ]);
 
   return new ImageResponse(

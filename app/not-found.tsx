@@ -11,7 +11,7 @@ export default function NotFound() {
     <main>
       <section className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-ink px-5 pt-32 pb-16 text-center text-paper md:px-10 lg:px-14">
         <div className="relative z-10 mb-8 w-20 sm:w-24">
-          <Image src="/images/RCLOGO.png" alt="Romeo Culp" width={110} height={110} className="h-auto w-full" priority />
+          <Image src="/images/RCLOGO.webp" alt="Romeo Culp" width={110} height={110} className="h-auto w-full" priority />
         </div>
 
         <p className="relative z-10 mb-3 font-sans text-base font-bold uppercase tracking-[0.3em] text-paper/60 sm:text-lg">
