@@ -61,12 +61,15 @@ export default function About() {
   }, []);
 
   return (
-    <section id="about" ref={sectionRef} className="relative bg-paper px-5 py-24 text-ink md:px-10 md:py-32 lg:px-14">
+    <section ref={sectionRef} className="relative bg-paper px-5 py-24 text-ink md:px-10 md:py-32 lg:px-14">
       <div className="mx-auto max-w-6xl 2xl:max-w-[1400px]">
         <p className="about-reveal mb-6 font-sans text-base font-bold uppercase tracking-[0.3em] text-ink/60 sm:mb-8 sm:text-lg">
           About
         </p>
-        <h2 className="about-reveal font-display text-[14vw] leading-[0.85] tracking-normal sm:text-[9vw] lg:text-[6vw]">
+        <h2
+          id="about"
+          className="about-reveal scroll-mt-36 font-display text-[13vw] uppercase leading-[0.85] sm:text-[9vw] md:scroll-mt-44 lg:text-[5.5vw]"
+        >
           So, Who Am I?
         </h2>
         <p className="about-reveal mt-10 font-sans text-2xl leading-relaxed text-ink/70 sm:mt-12 sm:text-3xl">
