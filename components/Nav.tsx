@@ -145,20 +145,20 @@ export default function Nav() {
   return (
     <>
       <header
-        className="fixed top-0 left-0 right-0 z-50 flex items-start justify-between p-4 md:p-6 pointer-events-none"
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 md:p-6 pointer-events-none"
       >
         <Link
           href="/"
           aria-label="Romeo Culp — home"
           onClick={() => setOpen(false)}
-          className="pointer-events-auto"
+          className="pointer-events-auto relative block h-[52px] w-16 overflow-hidden"
         >
           <Image
             src="/images/RCLOGO.webp"
             alt="Romeo Culp emblem"
             width={110}
             height={110}
-            className="w-20 sm:w-24 md:w-28 h-auto"
+            className="absolute left-[-8px] top-[-13px] block h-20 w-20 max-w-none"
             priority
           />
         </Link>
@@ -170,7 +170,7 @@ export default function Nav() {
           aria-controls="site-menu"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
-          className="pointer-events-auto flex items-center gap-2 rounded border border-paper/25 bg-ink/60 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-paper backdrop-blur transition-colors hover:border-paper/60"
+          className="pointer-events-auto flex h-11 items-center gap-2 rounded border border-paper/25 bg-ink/60 px-4 text-xs font-semibold uppercase tracking-[0.14em] text-paper backdrop-blur transition-colors hover:border-paper/60"
         >
           <span>{open ? "Close" : "Menu"}</span>
           <span className="relative flex h-3 w-4 flex-col justify-between">
