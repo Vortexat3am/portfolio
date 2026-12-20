@@ -34,6 +34,15 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   }, []);
 
   useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        lenisRef.current?.scrollTo(target, { immediate: true });
+        return;
+      }
+    }
+
     lenisRef.current?.scrollTo(0, { immediate: true });
   }, [pathname]);
 
