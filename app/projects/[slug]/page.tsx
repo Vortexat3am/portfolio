@@ -123,29 +123,29 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </figcaption>
         </figure>
 
-        <section className="grid gap-10 py-12 md:grid-cols-[minmax(0,1.5fr)_minmax(220px,0.5fr)] md:gap-16 md:py-20">
+        <section className="grid gap-10 py-12 md:grid-cols-[minmax(0,1.35fr)_minmax(240px,280px)] md:gap-12 md:py-16 lg:gap-16">
           <div>
             <p className="mb-5 font-sans text-xs uppercase tracking-[0.25em] text-paper/50">
               About the project
             </p>
-            <p className="max-w-3xl font-sans text-xl leading-relaxed text-paper/90 sm:text-2xl">
+            <p className="max-w-3xl font-sans text-lg leading-[1.75] text-paper/90 sm:text-xl md:text-[21px]">
               {project.blurb}
             </p>
           </div>
 
           <aside className="border-t border-paper/20 pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-            <dl className="space-y-5 font-sans text-sm">
+            <dl className="space-y-6 font-sans md:mt-7">
               <div>
-                <dt className="mb-1 text-[10px] uppercase tracking-[0.2em] text-paper/45">Category</dt>
-                <dd>{project.category}</dd>
+                <dt className="mb-2 text-[11px] uppercase tracking-[0.2em] text-paper/45">Category</dt>
+                <dd className="text-base leading-relaxed">{project.category}</dd>
               </div>
               <div>
-                <dt className="mb-1 text-[10px] uppercase tracking-[0.2em] text-paper/45">Project</dt>
-                <dd>{project.index} / {projects.length}</dd>
+                <dt className="mb-2 text-[11px] uppercase tracking-[0.2em] text-paper/45">Project</dt>
+                <dd className="text-base leading-relaxed">{project.index} / {projects.length}</dd>
               </div>
               <div>
-                <dt className="mb-1 text-[10px] uppercase tracking-[0.2em] text-paper/45">Creator</dt>
-                <dd>Romeo Culp</dd>
+                <dt className="mb-2 text-[11px] uppercase tracking-[0.2em] text-paper/45">Creator</dt>
+                <dd className="text-base leading-relaxed">Romeo Culp</dd>
               </div>
             </dl>
 

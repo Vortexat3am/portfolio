@@ -71,7 +71,7 @@ export default function ProjectsList() {
           </div>
           <div className="max-w-xs">
             <p className="font-serif text-paper/50">
-              Five pieces — two live websites, two halftone illustrations, and an original brand identity.
+              Six pieces across live websites, educational design, automotive concepts, illustrations, and brand identity.
             </p>
             <Link
               href="/projects/"
