@@ -29,7 +29,16 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   return {
     title,
     description: project.blurb,
-    keywords: [project.title, project.category, "Romeo Culp"],
+    keywords: [project.title, project.category, "Romeo Culp", "portfolio", "web design", "front-end development"],
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+      },
+    },
     alternates: {
       canonical: `/projects/${project.slug}/`,
     },
@@ -73,13 +82,43 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     ...(project.link ? { sameAs: project.link } : {}),
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Projects",
+        item: new URL("/projects/", SITE_URL).toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: project.title,
+        item: projectUrl,
+      },
+    ],
+  };
+
   const nextProject = projects[(projectIndex + 1) % projects.length];
+  const previousProject = projects[(projectIndex - 1 + projects.length) % projects.length];
 
   return (
     <main className="min-h-screen bg-ink px-5 pb-20 pt-32 text-paper md:px-10 md:pb-28 lg:px-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }}
       />
 
       <article className="mx-auto max-w-6xl 2xl:max-w-[1400px]">
@@ -164,9 +203,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         <section aria-label="Next project" className="border-t border-paper/20 pt-8 md:pt-12">
           <div className="mb-5 flex items-center justify-between gap-4">
-            <p className="font-sans text-xs uppercase tracking-[0.22em] text-paper/55">
-              A glimpse of what&rsquo;s next
-            </p>
+            <Link
+              href={`/projects/${previousProject.slug}/`}
+              aria-label={`View previous project: ${previousProject.title}`}
+              className="group inline-flex min-w-0 items-center gap-3 font-sans text-xs font-bold uppercase tracking-[0.18em] text-paper/55 transition-colors hover:text-paper"
+            >
+              <ArrowIcon direction="left" className="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-1" />
+              <span>Previous project</span>
+              <span className="hidden truncate text-paper/35 sm:inline">— {previousProject.title}</span>
+            </Link>
             <span className="font-sans text-[10px] uppercase tracking-[0.18em] text-paper/40">
               {nextProject.index} / {projects.length}
             </span>

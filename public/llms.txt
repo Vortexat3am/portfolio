@@ -12,8 +12,9 @@ Romeo Culp is primarily a web developer / front-end engineer. His main focus is 
 
 ## Projects
 
-- Kage — a full concept website for an anime-style co-op action roguelite, designed and built entirely on spec (unsolicited, not commissioned) and sent directly to the studio behind the game.
+- Kage — an independently developed concept website for an anime-inspired co-op action roguelite: https://kage-liart.vercel.app/
 - Mahatma Gandhi — a multi-page educational website about Gandhi's biography, challenges, and impact: https://gandhiwebsite.vercel.app/
+- Ford Mustang — an independent, single-page automotive website concept: https://mustang-website-six.vercel.app/
 - Love At First Sight, Losing Focus — original halftone digital illustrations.
 - Veil — brand identity and app design work.
 

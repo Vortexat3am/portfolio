@@ -29,8 +29,35 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: TITLE,
+  title: {
+    default: TITLE,
+    template: "%s",
+  },
   description: DESCRIPTION,
+  applicationName: "Romeo Culp Portfolio",
+  authors: [{ name: "Romeo Culp", url: SITE_URL }],
+  creator: "Romeo Culp",
+  keywords: [
+    "Romeo Culp",
+    "web developer",
+    "front-end engineer",
+    "React developer",
+    "Next.js developer",
+    "UI/UX",
+    "digital artist",
+  ],
+  category: "Portfolio",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   alternates: {
     canonical: "/",
   },
@@ -58,6 +85,18 @@ const personSchema = {
   knowsAbout: ["Web Development", "Front-End Engineering", "React", "Next.js", "UI/UX", "Digital Art"],
 };
 
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Romeo Culp",
+  url: SITE_URL,
+  description: DESCRIPTION,
+  publisher: {
+    "@type": "Person",
+    name: "Romeo Culp",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -67,6 +106,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
         <PageTransition />
         <SmoothScroll>

@@ -7,9 +7,22 @@ import ArrowIcon from "@/components/ArrowIcon";
 
 export const metadata: Metadata = {
   title: "Contact — Romeo Culp",
-  description: "Get in touch with Romeo Culp.",
+  description:
+    "Get in touch with Romeo Culp about web development, front-end engineering, design, and creative collaborations.",
   alternates: {
     canonical: "/contact/",
+  },
+  openGraph: {
+    title: "Contact — Romeo Culp",
+    description:
+      "Get in touch with Romeo Culp about web development, front-end engineering, design, and creative collaborations.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact — Romeo Culp",
+    description:
+      "Get in touch with Romeo Culp about web development, front-end engineering, design, and creative collaborations.",
   },
 };
 
